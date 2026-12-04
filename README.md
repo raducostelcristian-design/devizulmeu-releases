@@ -26,3 +26,11 @@ Ollama și modelul AI se instalează separat.
 ## Contact
 
 Cristian Radu · cristian.radu@vecinidevis.ro · 0784 546 895
+
+
+## Publicarea unei versiuni (pentru autor)
+
+Copiază kitul verificat și `latest.json` generate în `payload/`, actualizează `NOTES.md`,
+apoi commit și Push. GitHub Actions verifică amprenta, creează un draft Release, verifică
+asset-urile încărcate și publică versiunea stabilă. Nu încărca sursele aplicației sau date ale clienților.
+Licențele componentelor distribuite sunt în `licenses/`.
