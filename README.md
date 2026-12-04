@@ -5,7 +5,7 @@ Codul sursă este păstrat într-un repository privat separat.
 
 ## Instalare
 
-Descarcă instalatorul Windows x64 din [ultima versiune](../../releases/latest).
+Descarcă instalatorul Windows x64 din [ultima versiune](https://github.com/raducostelcristian-design/devizulmeu-releases/releases/latest).
 Nu este necesar un cont GitHub sau OneDrive pentru descărcare ori actualizare.
 
 Aplicația rulează local; datele, conturile și devizele sunt păstrate pe calculatorul utilizatorului.

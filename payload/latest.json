@@ -1,0 +1,8 @@
+{
+  "version": "1.0.2",
+  "filename": "Setup-DevizulMeu-1.0.2.exe",
+  "sha256": "4414610c2b2808fdfab0ba3cd33ed8738ca2833af15570483919f531748cd68e",
+  "min_schema": 1,
+  "notes": "Actualizări globale prin HTTPS pentru toți utilizatorii, fără cont OneDrive și fără configurări locale. Păstrează datele existente.",
+  "url": "https://github.com/raducostelcristian-design/devizulmeu-releases/releases/download/v1.0.2/Setup-DevizulMeu-1.0.2.exe"
+}
