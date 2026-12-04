@@ -1,0 +1,6 @@
+*.exe
+*.zip
+*.sqlite3
+*.db
+*.log
+.env*

@@ -1,0 +1,28 @@
+# DevizulMeu — descărcări și actualizări
+
+Acest repository conține **doar distribuția publică** a aplicației Windows DevizulMeu.
+Codul sursă este păstrat într-un repository privat separat.
+
+## Instalare
+
+Descarcă instalatorul Windows x64 din [ultima versiune](../../releases/latest).
+Nu este necesar un cont GitHub sau OneDrive pentru descărcare ori actualizare.
+
+Aplicația rulează local; datele, conturile și devizele sunt păstrate pe calculatorul utilizatorului.
+La prima pornire îți creezi propriul administrator. Nu există parolă implicită.
+
+## Actualizări
+
+Începând cu versiunea **1.0.2**, folosește **Setări și backup → Verifică versiunea**.
+Canalul de actualizări este inclus în aplicație; nu se configurează foldere sau adrese.
+Înainte de actualizare, aplicația verifică SHA-256 și creează un backup local.
+
+Instalările 1.0.0 și 1.0.1 necesită instalarea manuală a versiunii 1.0.2 o singură dată.
+Conturile, firma și devizele sunt păstrate. Ulterior, actualizările vin prin canalul global.
+
+Kitul nu are certificat comercial de semnare a codului. Asistența AI locală este opțională;
+Ollama și modelul AI se instalează separat.
+
+## Contact
+
+Cristian Radu · cristian.radu@vecinidevis.ro · 0784 546 895
