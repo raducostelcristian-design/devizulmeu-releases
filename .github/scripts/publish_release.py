@@ -52,6 +52,8 @@ def main():
         gh('release','download',tag,'--pattern','*','--dir',temp)
         if validate(Path(temp))!=manifest: raise RuntimeError('Uploaded assets do not match the prepared release.')
     gh('release','edit',tag,'--draft=false','--latest')
+    if tuple(map(int,version.split('.'))) >= (1,0,4):
+        gh('release','edit','v1.0.2','--prerelease','--latest=false','--title','DevizulMeu 1.0.2 (înlocuit)','--notes','Versiune înlocuită. Descărcați ultima versiune stabilă; kitul corectat include datele necesare conexiunii HTTPS.',check=False)
     print('Published '+tag+' after verifying both uploaded assets.')
 
 

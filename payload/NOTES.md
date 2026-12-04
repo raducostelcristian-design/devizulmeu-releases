@@ -1,5 +1,6 @@
-## DevizulMeu 1.0.2
+## DevizulMeu 1.0.4
 
+- Conexiune HTTPS verificată din executabilul Windows, cu datele TLS incluse în kit.
 - Actualizări globale prin HTTPS, disponibile tuturor utilizatorilor.
 - Nu necesită cont GitHub sau OneDrive și nu cere configurarea unor foldere ori linkuri.
 - Configurațiile vechi OneDrive nu mai sunt folosite.
