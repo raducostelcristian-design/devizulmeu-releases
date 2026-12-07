@@ -83,3 +83,24 @@ Surse oficiale:
 https://static.anaf.ro/static/10/Anaf/Informatii_R/API/Oauth_procedura_inregistrare_aplicatii_portal_ANAF.pdf
 https://static.anaf.ro/static/10/Anaf/Informatii_R/Ghid%20cod%20facturi_final%20v2.9.pdf
 https://mfinante.gov.ro/web/efactura/informatii-tehnice
+
+VERSIUNEA 1.1.1 — CONFIGURARE ȘI DOUĂ FIȘIERE
+Client ID și Client Secret nu mai sunt afișate în formular sau în răspunsul paginii de setări.
+Configurarea tehnică folosește un fișier JSON privat cu client_id, client_secret, redirect_uri.
+Administratorul îl importă din Conexiune ANAF -> Configurare tehnică. Nu îl publica.
+Kitul public nu include înregistrări private; actualizarea păstrează configurația locală.
+Pentru două fișiere: alege jetonul de acces și refresh token separat, apoi Salvează ambele jetoane.
+Sunt acceptate text simplu, șir JSON sau obiect JSON cu numele standard ori AccessToken / RefreshToken.
+Valorile salvate rămân în anaf-secrets.dpapi, sub folderul local de date, pentru utilizatorul Windows curent.
+După reînnoire, noul refresh token returnat de ANAF înlocuiește versiunea veche.
+Dacă răspunsul de reînnoire omite refresh_token, aplicația îl păstrează pe cel existent.
+Pagina arată existența fiecărui jeton, expirarea cunoscută și ultima reînnoire reușită.
+
+FACTURĂ DIN DEVIZ
+În Devizele mele, apasă Creează factură lângă deviz sau deschide devizul și folosește același buton.
+Alternativ: Facturi și încasări -> Factură din deviz -> alege devizul.
+Se preiau clientul, pozițiile, cantitățile, prețurile, TVA-ul, reducerea și observațiile.
+Furnizorul este preluat din Firma mea; nu se reintroduce în formularul facturii.
+Modificările nesalvate ale devizului se pot salva înainte de preluare.
+Se creează o ciornă; verificarea și emiterea facturii rămân acțiuni separate.
+Facturile emise își păstrează datele furnizorului de la emitere chiar dacă setările firmei se schimbă.

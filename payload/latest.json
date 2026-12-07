@@ -1,8 +1,8 @@
 {
-  "version": "1.1.0",
-  "filename": "Setup-DevizulMeu-1.1.0.exe",
-  "sha256": "72d259451bb479edfcc953a7f79142eb17d6749e6a033240a9184f20ef9023fd",
+  "version": "1.1.1",
+  "filename": "Setup-DevizulMeu-1.1.1.exe",
+  "sha256": "6ddd02f46dc911ffc6c40dd4437def1a5cae76540bf520d110282329fdc67400",
   "min_schema": 1,
-  "notes": "Facturare din deviz, centralizare, storno 380, XML CIUS-RO si fluxuri ANAF manual/automat. Configurare OAuth JWT locala, arhivare si refresh cu marja de 7 zile.",
-  "url": "https://github.com/raducostelcristian-design/devizulmeu-releases/releases/download/v1.1.0/Setup-DevizulMeu-1.1.0.exe"
+  "notes": "Factura din deviz cu preluare automata, furnizor din Firma mea, configurare ANAF ascunsa si import separat access token / refresh token.",
+  "url": "https://github.com/raducostelcristian-design/devizulmeu-releases/releases/download/v1.1.1/Setup-DevizulMeu-1.1.1.exe"
 }
