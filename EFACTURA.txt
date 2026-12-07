@@ -1,0 +1,85 @@
+DEVIZULMEU 1.1.0 — FACTURARE ȘI RO E-FACTURA
+
+Facturi -> Factură nouă creează o ciornă manuală. Facturează din lista devizelor
+preia beneficiarul și pozițiile, cu legătură la devizul original.
+Factura primește număr numai la emitere. Administratorul configurează Serii și
+numerotare, inclusiv numărul următor pentru fiecare serie/an.
+Valoarea din tabloul devizelor însumează numai devizele Acceptate.
+
+MODUL MANUAL
+1. Completează factura și salvează ciorna.
+2. Verifică și emite alocă numărul fiscal și blochează conținutul.
+3. Generează XML, apoi descarcă sau validează XML-ul online.
+4. Trimite la ANAF cere confirmarea facturii și a mediului.
+5. Verifică starea, apoi Descarcă răspunsul ANAF.
+
+MODUL AUTOMAT
+Administratorul activează Automat în Conexiune ANAF. Se aplică facturilor emise
+după activare, de către utilizatori cu drept de transmitere.
+Emiterea generează XML și creează o operație în coadă. Aplicația validează XML-ul,
+transmite, urmărește starea și salvează răspunsul. La lipsa internetului/autorizării,
+coada rămâne vizibilă și reîncearcă operațiile care nu au început încă încărcarea.
+La un rezultat incert de upload NU se retrimite automat.
+Manual oprește acțiunile automate viitoare; o încărcare deja începută se poate finaliza.
+Coada funcționează numai cât timp aplicația este pornită. Se reia la prima pornire.
+
+REZULTAT INCERT ȘI CORECTARE
+Sunt păstrate XML-ul inițial, tentativa și amprenta fișierului transmis.
+Utilizatorul verifică SPV. Dacă identifică indexul, îl introduce prin reconciliere
+și preia starea. Dacă factura nu a fost preluată, poate confirma acest lucru și
+redeschide factura pentru corectare, cu motiv și istoric păstrat.
+Numărul, data și CUI-ul emitentului se păstrează; după reemitere se continuă MANUAL,
+indiferent de setarea globală. O factură acceptată în Producție nu se modifică;
+se creează storno legat de factura inițială.
+
+STORNO
+Creează storno pregătește o ciornă nouă cu pozițiile inverse și referința originalului.
+Se poate modifica pentru stornare parțială înainte de emitere.
+Minus la cantitate sau preț este recunoscut automat. În XML, InvoiceTypeCode rămâne
+380 pentru fluxul implementat. Prețul unitar BT-146 rămâne pozitiv, iar cantitatea
+preia semnul minus. Sunt incluse numărul și data facturii inițiale (BT-25/BT-26).
+Nota de creditare 381 și factura de corecție 384 sunt alte tipuri; nu se selectează
+automat doar pentru că o valoare este negativă.
+
+ARHIVA ANAF
+În detaliile facturii și în PDF/print se văd mediul, ID încărcare, ID descărcare și
+data încărcării. Un index de încărcare nu este confirmarea acceptării facturii.
+La rezultat incert, data afișată este a tentativei, fără a declara fals acceptarea.
+Răspunsurile sunt păstrate exact, în:
+%LOCALAPPDATA%/DevizLocal/data/efactura/MEDIU/CUI/AN/NUMAR-FACTURA/
+Folderul conține ZIP-ul original, XML-urile facturii/erorilor și semnăturii, plus
+un manifest de integritate. Nu sunt rescrise fișierele semnate de ANAF.
+Descărcarea arhivei nu înseamnă validarea criptografică a semnăturii în aplicație.
+O copie a arhivelor este inclusă și în baza SQLite pentru backup/restaurare.
+
+AUTORIZARE JWT
+Înregistrează DevizulMeu în profilul de dezvoltator ANAF, serviciul e-Factura.
+Completează local Client ID, Client Secret și Redirect URI exact ca la ANAF.
+Adresa locală de retur se afișează în aplicație. Autorizează cu certificatul
+deschide ANAF în browser. Selectarea certificatului și PIN-ul se fac de utilizator.
+Protocolul solicită token_content_type=jwt atât la autorizare, cât și la token.
+Aplicația primește Access Token JWT și Refresh Token, protejate prin Windows DPAPI
+pentru utilizatorul Windows curent, separat de baza SQLite.
+Reînnoirea începe când mai sunt cel mult 7 zile până la expirarea efectivă.
+Verificarea se face la pornire și apoi la o oră. După offline, la prima pornire
+a aplicației. Dacă refresh_token nu mai este valid, reautorizează cu certificatul.
+Jetoanele și Client Secret nu sunt în backupul SQLite; pe alt PC se reautorizează.
+Importul acceptă JSON sau TXT cu JSON, introdus numai local pentru Client ID configurat.
+
+CONFIGURAȚII ȘI LIMITE
+Instalarea obișnuită pornește cu Producție + Manual, fără acreditări incluse.
+Profilul de verificare al dezvoltării folosește exclusiv Test și date demonstrative.
+Această versiune acceptă România, RON și o singură cotă/categorie TVA pe document.
+CPV STI și NC TSP sunt câmpuri separate; completează codurile aplicabile operațiunii.
+UM se codifică UN/ECE (ex. H87, C62, MTK, MTQ, E48). Codurile nu sunt inventate automat.
+Înregistrarea încasării/restituirii ține evidența plății; nu emite chitanță fiscală.
+
+MIGRARE
+Schema SQLite 1 este migrată la 2 după backup, păstrând devizele și conturile.
+Versiunile 1.0.x nu deschid schema 2. Pentru revenire se restaurează backupul anterior.
+Închide aplicația complet înainte de instalare, nu doar fila din browser.
+
+Surse oficiale:
+https://static.anaf.ro/static/10/Anaf/Informatii_R/API/Oauth_procedura_inregistrare_aplicatii_portal_ANAF.pdf
+https://static.anaf.ro/static/10/Anaf/Informatii_R/Ghid%20cod%20facturi_final%20v2.9.pdf
+https://mfinante.gov.ro/web/efactura/informatii-tehnice

@@ -1,8 +1,8 @@
 {
-  "version": "1.0.4",
-  "filename": "Setup-DevizulMeu-1.0.4.exe",
-  "sha256": "3c04fecfc6a35df8707ed5b0f6bc26c62d8445474ab749cc9266934991d57cb9",
+  "version": "1.1.0",
+  "filename": "Setup-DevizulMeu-1.1.0.exe",
+  "sha256": "72d259451bb479edfcc953a7f79142eb17d6749e6a033240a9184f20ef9023fd",
   "min_schema": 1,
-  "notes": "Actualizări globale prin HTTPS pentru toți utilizatorii, fără cont OneDrive și fără configurări locale. Păstrează datele existente.",
-  "url": "https://github.com/raducostelcristian-design/devizulmeu-releases/releases/download/v1.0.4/Setup-DevizulMeu-1.0.4.exe"
+  "notes": "Facturare din deviz, centralizare, storno 380, XML CIUS-RO si fluxuri ANAF manual/automat. Configurare OAuth JWT locala, arhivare si refresh cu marja de 7 zile.",
+  "url": "https://github.com/raducostelcristian-design/devizulmeu-releases/releases/download/v1.1.0/Setup-DevizulMeu-1.1.0.exe"
 }

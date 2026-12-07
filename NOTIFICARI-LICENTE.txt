@@ -1,0 +1,50 @@
+DEVIZULMEU — COMPONENTE ȘI UTILIZARE COMERCIALĂ
+Verificare tehnică pentru versiunea 1.1.0, 07.12.2026.
+
+Codul aplicației este scris pentru acest proiect. Repository-ul sursă rămâne privat.
+Nu s-a atribuit o licență open source codului propriu al aplicației.
+Nu sunt incluse codul/executabilul AuthMan, Newtonsoft.Json.dll sau acreditări Setrio.
+Nu sunt incluse coduri din aplicațiile Dolibarr sau Invoice Ninja consultate ca referințe.
+
+Componente ale distribuției:
+- CPython oficial 3.14.10: licența PSF și notificările componentelor native incluse.
+- SQLite: domeniu public.
+- ReportLab 4.4.9: BSD, cu păstrarea notificărilor.
+- Pillow 13.0.0: HPND și licențele componentelor incluse, în notificarea completă Pillow.
+- charset-normalizer 3.5.3: MIT.
+- Fonturile Noto Sans: SIL Open Font License 1.1.
+- Geometria pictogramelor de tip Feather: MIT, notificare inclusă.
+- PyInstaller 6.22.3: GPL cu excepție explicită pentru distribuirea aplicațiilor
+  împachetate, inclusiv comerciale și cu sursă închisă. Nu este modificat.
+
+Textele aplicabile sunt în assets/licenses/ și în folderul licenses/ al kitului.
+Fontul DarkGarden nu este utilizat și nu este inclus în buildul aplicației.
+Buildul nu folosește pachete comerciale ReportLab PLUS, rlextra sau pyRXP.
+Unelte precum lxml, dnfile, dncil și Poppler au fost folosite separat pentru
+verificări în mediul de dezvoltare; nu sunt incluse în aplicația distribuită.
+
+Componente Windows:
+Distribuția CPython pentru Windows include Microsoft Distributable Code.
+Acesta are condiții de redistribuire proprii, reproduse în Python-LICENSE.txt.
+Nu este corect să descriem întregul kit Windows drept 100% open source.
+Licențele permit utilizarea comercială în condițiile respective; trebuie păstrate
+notificările, respectate condițiile Microsoft și stabilite condițiile de licențiere
+ale produsului înaintea distribuirii comerciale către utilizatori finali.
+
+AI opțional, instalat separat:
+- Ollama: MIT, https://github.com/ollama/ollama/blob/main/LICENSE
+- Qwen3-0.6B: Apache 2.0, https://huggingface.co/Qwen/Qwen3-0.6B/blob/main/LICENSE
+Aceste programe/modelul nu sunt încorporate în kitul de bază.
+
+Alte servicii și drepturi:
+ANAF este un serviciu extern cu propriile condiții și autorizări.
+Pentru produsul comercial se folosește înregistrarea proprie DevizulMeu.
+Client Secret și jetoanele utilizatorilor nu se publică în GitHub sau în kituri.
+Această verificare enumeră componentele tehnice; nu este o garanție de lipsă a
+oricărei obligații legale/fiscale și nu înlocuiește revizuirea contractului comercial.
+
+Surse:
+https://www.pyinstaller.org/en/stable/license.html
+https://docs.reportlab.com/developerfaqs/
+https://docs.python.org/3.14/license.html
+https://sqlite.org/copyright.html
